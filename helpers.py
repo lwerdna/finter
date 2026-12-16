@@ -285,8 +285,9 @@ def dissect_file(fpath, initial_offset=0, dissector_name=''):
 
     return intervals
 
+# map finter types to python struct types
+# they're 1:1 now because I coopted python's types
 def finter_type_to_struct_fmt(type_):
-    # currently they're 1:1
     assert type_ in {'B', '<B', '>B', 'H', '<H', '>H', 'W', '<W', '>W', 'I', '<I', '>I', 'Q', '<Q', '>Q'}
     return type_
 

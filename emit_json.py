@@ -61,6 +61,7 @@ class JsonNode(FinterNode):
 
             match self.type_:
                 case 'raw': return binascii.hexlify(data).decode('utf-8')
+                case 'string': return data.decode().rstrip('\x00')
                 case 'none': return 'null'
                 case _:
                     fmt = finter_type_to_struct_fmt(self.type_)
@@ -80,8 +81,6 @@ if __name__ == '__main__':
     if 0:
         graph(root)
         sys.exit(-1)
-
-    breakpoint()
 
     with open(fpath, 'rb') as fp:
         root.set_fp(fp)
